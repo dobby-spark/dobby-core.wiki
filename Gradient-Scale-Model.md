@@ -7,9 +7,10 @@ Following are different entity types defined for a conversation state:
 * `intent` : defines user's current intent (direction/sub-topic) in the conversation
 * `state` : defines the current state of conversation for the intent being talked about on a topic
 
-Conversation state changes based on user's feedback, which we call as `input`. So, the bot engine defines following function:
-
+Conversation state changes based on user's feedback, which we call as `input`. So, the bot engine defines following function:  
 `input` x (`topic n`, `intent n`, `state n`) => (`topic n+1`, `intent n+1`, `state n+1`)
+
+With above structure, we can have conversations on any topic to an arbitrary depth, where depth is the number of exchanges on a topic, only limited by the conversation training provided to the bot.
 
 ### Simple State Transition Model
 Now, when a conversation is starting from scratch, there is no conversation state defined, and one simple approach would be for the bot to probe the user for specific inputs, to establish current state, in following manner:
