@@ -21,7 +21,7 @@ As can be seen in following example, bot starts a conversation with undefined st
 
 | user input | matched input keyword | bot output | conversation state |
 |------------|-----------------------|------------|------------|
-| hello | (null) | what topic you are interested in? | (null, null, askTopic) |
+| hello | _hello_ | what topic you are interested in? | (null, null, askTopic) |
 | can you help me with **pager**? | _pager_ | ok, how can I help you with pager? | (pager, null, askIntent) |
 | how should i **handle** it? | _handle_ | do you know the source of the pager? | (pager, handling, askSource) |
 
