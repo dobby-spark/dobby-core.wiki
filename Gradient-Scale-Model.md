@@ -13,28 +13,37 @@ Conversation state changes based on user's feedback, which we call as `input`. S
 ### Simple State Transition Model
 Now, when a conversation is starting from scratch, there is no conversation state defined, and one common approach would be for the bot to probe the user for specific inputs, to establish current state, e.g.:
 
-| user input | matched input keyword | bot output | next state |
+| user input | matched input keyword | bot output | conversation state |
 |------------|-----------------------|------------|------------|
 | hello | (null) | what topic you are interested in? | (null, null, null) |
 | can you help me with **pager**? | _pager_ | ok, how can I help you with pager? | (pager, null, null) |
 | how should i **handle** it? | _handle_ | do you know the source of the pager? | (pager, handling, askSource) |
 
-In above example, it took 3 exchanges for bot to establish the 1st full conversation state. This seems reasonable, however what if the very first input from user was "hello, how should i handle a pager?".
+As can be seen in above example, bot starts a conversation with undefined state, then makes a conversation exchange to probe user for inputs to establish the conversation state in following manner:
+1. define the conversation topic
+1. define user's intent for the topic
+1. establish first state for the conversation
 
 ### Gradient Scale Transition Model
+In above example, it took 3 exchanges for bot to establish the 1st full conversation state. This seems reasonable, however what if the very first input from user was "hello, how should i handle a pager?".
+
 With above mentioned simple state transition model, bot will only be able to establish topic of the conversation from keyword _**pager**_ and will ask user "ok, how can I help you with pager?". This is unnatural conversation, user already specified what they need help with, but with simple state transition model we cannot handle this conversation.
 
 Therefore, we introduce a new transition model, which we call "Gradient Scale" transition model, illustrated with following example:
 
-| user input | matched keywords | bot output | next state |
+| user input | matched keywords | bot output | conversation state |
 |------------|------------------|------------|------------|
 |hello, how should i **handle** a **pager**? | (_pager_, _handle_, null) | do you know the source of the pager? | (pager, handling, askSource) |
 
-In the above example, we go beyond a single keyword extraction, and instead extract following 3 categories of keyword from the user input:
+In the above example, we  extract following 3 categories of keyword from the user input:
 * `topic`
 * `intent`
 * `input`
 
+With this approach, we can establish conversation states that follow a more natural flow, and make state transitions using complex user inputs easily.
+
+
+## Old/Obsolete/Relocate
 * transition input
  * `input` : defines the keywords that we are interested in from user's input
 * transition output
