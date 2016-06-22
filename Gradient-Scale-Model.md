@@ -1,3 +1,4 @@
+## What is Gradient Scale Model?
 A conversation exchange with Dobby can have multiple different states. These conversation states are defined with following tuple:  
 conversation state = (`topic`, `intent`, `state`)
 
@@ -39,7 +40,22 @@ Following example illustrated how with "Gradient Scale" model we can establish c
 
 | user input | matched keywords | bot output | conversation state |
 |------------|------------------|------------|------------|
-|hello, how should i **handle** a **pager**? | (_pager_, _handle_, null) | do you know the source of the pager? | (pager, handling, askSource) |
+|hello, how should i **handle** a **pager**? | (_pager_, _handle_, _hello_) | do you know the source of the pager? | (pager, handling, askSource) |
+
+## Training for Gradient Scale Model
+The key to work with gradient scale model mentioned above is the to train the bot to handle gradient scale inputs. What that means is that bot should still be able to handle the partial states if user's input did not have complete information.
+
+Lets take the state transition function mentioned above, and extend it to define a gradient scale training model:  
+(`i/p topic`, `i/p intent`, `i/p input`) x (`topic n`, `intent n`, `state n`) => (`topic n+1`, `intent n+1`, `state n+1`, _output msg_)
+
+Now lets put following constraints to above transition model:
+* a topic cannot be changed, once established -- in other words, if `topic n` is not null, then `topic n+1` should be same as `topic n` and `i/p topic` will be discarded
+* if `intent n` is not null, then `i/p intent` must match `intent n` for this transition to be applicable
+* if `input n` is not null, then `i/p input ` must match `input n` for this transition to be applicable
+
+.
+.
+.
 
 ## Old/Obsolete/Relocate
 * transition input
