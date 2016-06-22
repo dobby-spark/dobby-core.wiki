@@ -57,7 +57,7 @@ Now lets put following constraints to above transition function:
 * if `intent n+1` is not defined, then its assumed to be same as `intent n`
 * if `state n+1` is not defined, then its assumed to be same as `state n`
 
-With above transition rules implemented as part of our bot engine, we are ready to train our bot for establishing conversation capabilities.
+With above transition rules implemented as part of our bot engine, we are ready to train our bot for handling conversations for different topics in depth.
 
 ### Gradient Scale Conversation Training
 TBD
