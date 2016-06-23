@@ -63,16 +63,18 @@ With above transition rules implemented as part of our bot engine, we are ready 
 ### Gradient Scale Training Conversation
 Now that we have established transition rules, we can start training our bot as following:
 * if `input` is hello then `say` how can i help you?
-* if `topic` is pager then `say` what help you need with pager?
-* if `topic` is pager and `intent` is handling then transition to state `askAck` and `say` have you acknowledged the pager?
+* if `topic` is pager then transition to `state` askIntent and `say` what help you need with pager?
+* if `topic` is pager and `state` is askIntent then transition to `state` askIntent and `say` have you acknowledged the pager?
+* if `topic` is pager and `intent` is handling then transition to state askAck and `say` sorry, I did not understand, can you be little more specific on want help you want?
 
 This should result in following state transition logic:
 
-|(`i/p topic`,`i/p intent`,`i/p input`)|(`topic n`,`intent n`,`state n`)|(`topic n+1`, `intent n+1`, `state n+1`, _output msg_)|
+|INPUT: (`topic`,`intent`,`input`)|STATE N: (`topic`,`intent`,`state`)|STATE N+1: (`topic`,`intent`,`state`, _output msg_)|
 |-----|-----|----|
-|(null, null, null, Hello)|(null, null, null, null)|(null, null, null, "how can i help you?")|
-|(pager, null, null, Hello)|(null, null, null, null)|(pager, null, null, "what help you need with pager?")|
-|(pager, handling, null, null)|(pager, null, null, null)|(pager, handling, askAck, "have you acknowledged the pager?")|
+|(null, null, Hello)|(null, null, null)|(null, null, null, "how can i help you?")|
+|(pager, null, null)|(null, null, null)|(pager, null, askIntent, "what help you need with pager?")|
+|(null, null, null)|(pager, null, askIntent)|(pager, null, askIntent, "sorry, I did not understand, can you be little more specific on want help you want?")|
+|(pager, handling, null)|(pager, null, null)|(pager, handling, askAck, "have you acknowledged the pager?")|
 
 Above training is sufficient to handle following conversation exchanges (shown with real conversation):
 ```
