@@ -60,8 +60,53 @@ Now lets put following constraints to above transition function:
 
 With above transition rules implemented as part of our bot engine, we are ready to train our bot for handling conversations for different topics in depth.
 
-### Gradient Scale Conversation Training
-TBD
+### Gradient Scale Training Conversation
+Now that we have established transition rules, we can start training our bot as following:
+* if `input` is hello then `say` how can i help you?
+* if `topic` is pager then `say` what help you need with pager?
+* if `topic` is pager and `intent` is handling then transition to state `askAck` and `say` have you acknowledged the pager?
+
+This should result in following state transition logic:
+
+|(`i/p topic`,`i/p intent`,`i/p input`)|(`topic n`,`intent n`,`state n`)|(`topic n+1`, `intent n+1`, `state n+1`, _output msg_)|
+|-----|-----|----|
+|(null, null, null, Hello)|(null, null, null, null)|(null, null, null, "how can i help you?")|
+|(pager, null, null, Hello)|(null, null, null, null)|(pager, null, null, "what help you need with pager?")|
+|(pager, handling, null, null)|(pager, null, null, null)|(pager, handling, askAck, "have you acknowledged the pager?")|
+
+Above training is sufficient to handle following conversation exchanges (shown with real conversation):
+```
+You 8:00 PM
+hello dobby
+
+Mr. Dobby Spark(@gmail.com) 8:00 PM
+how can I help you?
+
+You 8:00 PM
+i need help with pager
+
+Mr. Dobby Spark(@gmail.com) 8:00 PM
+what help you need with pager?
+
+You 8:01 PM
+how do I handle the pager?
+
+Mr. Dobby Spark(@gmail.com) 8:01 PM
+have you acknowledged the pager?
+
+You 8:01 PM
+#dobby #reset
+
+Mr. Dobby Spark(@gmail.com) 8:01 PM
+*poof*
+
+You 8:01 PM
+how do I handle a pager?
+
+Mr. Dobby Spark(@gmail.com) 8:01 PM
+have you acknowledged the pager?
+```
+As can be seen above, dobby is able to handle conversation with both types of user input, simple step by step, or in a single complex input statement.
 
 .
 .
