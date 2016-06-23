@@ -78,34 +78,40 @@ This should result in following state transition logic:
 
 Above training is sufficient to handle following conversation exchanges (shown with real conversation):
 ```
-You 8:00 PM
+You 8:54 PM
 hello dobby
 
-Mr. Dobby Spark(@gmail.com) 8:00 PM
+Mr. Dobby Spark(@gmail.com) 8:54 PM
 how can I help you?
 
-You 8:00 PM
+You 8:54 PM
 i need help with pager
 
-Mr. Dobby Spark(@gmail.com) 8:00 PM
+Mr. Dobby Spark(@gmail.com) 8:54 PM
 what help you need with pager?
 
-You 8:01 PM
-how do I handle the pager?
+You 8:54 PM
+i dont know
 
-Mr. Dobby Spark(@gmail.com) 8:01 PM
+Mr. Dobby Spark(@gmail.com) 8:54 PM
+sorry, I did not understand, can you be little more specific on want help you want?
+
+You 8:55 PM
+i don't know how to handle it
+
+Mr. Dobby Spark(@gmail.com) 8:55 PM
 have you acknowledged the pager?
 
-You 8:01 PM
+You 8:55 PM
 #dobby #reset
 
-Mr. Dobby Spark(@gmail.com) 8:01 PM
+Mr. Dobby Spark(@gmail.com) 8:55 PM
 *poof*
 
-You 8:01 PM
-how do I handle a pager?
+You 8:55 PM
+how do i handle a pager?
 
-Mr. Dobby Spark(@gmail.com) 8:01 PM
+Mr. Dobby Spark(@gmail.com) 8:55 PM
 have you acknowledged the pager?
 ```
 As can be seen above, dobby is able to handle conversation with both types of user input, simple step by step, or in a single complex input statement.
